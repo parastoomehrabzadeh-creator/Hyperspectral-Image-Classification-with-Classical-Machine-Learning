@@ -1,0 +1,20 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install system library for OpenCV
+        run: sudo apt-get update && sudo apt-get install -y libgl1
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run unit tests (synthetic data only)
+        run: python -m unittest discover -s tests -v
