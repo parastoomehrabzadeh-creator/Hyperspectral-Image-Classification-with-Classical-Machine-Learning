@@ -12,17 +12,18 @@ env/
 # Jupyter
 .ipynb_checkpoints/
 
-# Large data files
-data/*
-data_npz/*
-!data/.gitkeep
-!data_npz/.gitkeep
+# Data (never commit raw cubes, masks, images or processed arrays)
+data/
+data_npz/
+*.dat
+*.npz
+*.npy
+*_mask.png
 
 # Results generated locally
-results/*
-!results/.gitkeep
+results/
 
-# Models
+# Models / pickles
 *.pkl
 *.joblib
 *.h5
